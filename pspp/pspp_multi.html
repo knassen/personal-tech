@@ -26,14 +26,14 @@
 
 <h3>What Are We Talking About Here?</h3>
 
-<p>Data where each case spans multiple physical lines is a fixed‑width
+<p>Data where each case spans multiple physical lines is a fixed-width
 format in which the lines appear in a defined order and contain
 different kinds of information. This is the meaning of "multiple
 records" used here. This data format still appears today in industries
 where legacy reporting systems, long-running surveys, or fixed-width
 exports are produced, or where efficient storage is important. It's a
 very old format from the days of punched paper cards, mainframes, and
-old-style FORTRAN.</p>
+old-style FORTRAN. PSPP can read these files with the proper setup.</p>
 
 <p>See also: <a href="pspp/pspp_multi.html#mrsets"><strong> Multiple Response
 Sets (<code>MRSETS</code>)</strong></a>, which is included below.</p>
@@ -51,30 +51,28 @@ Sets (<code>MRSETS</code>)</strong></a>, which is included below.</p>
 <p>Each line has a different record type with different kinds of
 information. This example has three lines of data for each subject.</p>
 
-<p>In this context, “multi‑record” refers to classic SPSS/PSPP
-case‑structure files — sometimes called multi‑record, 
+<p>In this context, "multi-record" refers to classic SPSS/PSPP
+case-structure files &ndash; sometimes called multi-record, 
 multi-type record files, or multi-record hierarchical files 
-— where a single case spans MULTIPLE PHYSICAL RECORDS in the file, EACH
+&ndash; where a single case spans MULTIPLE PHYSICAL RECORDS in the file, EACH
 WITH A DIFFERENT LAYOUT. PSPP can read this data with <code>DATA
 LIST FIXED</code> and <code>RECORDS=</code>.</p>
 
-<p>This is <em>not</em> the modern usage of “multi‑record”
-to mean “multiple rows per ID” in a CSV or database table,
+<p>This is <em>not</em> the modern usage of "multi-record"
+to mean "multiple rows per ID" in a CSV or database table,
 where every row has the same structure or schema. It also has
 nothing to do with multiple response sets (<code>MRSETS</code>)
 which are a completely different SPSS/PSPP feature also covered
 in this page.</p>
 
-<p>A common misconception is that PSPP lacks support for multi‑record
+<p>A common misconception is that PSPP lacks support for multi-record
 or case structure fixed-width data files. In reality, PSPP has long
-supported reading multi‑record data using <code>DATA LIST FIXED</code>
+supported reading multi-record data using <code>DATA LIST FIXED</code>
 with <code>RECORDS=</code> and slash notation. <code>DATA LIST
 FIXED</code> does not appear in the psppire graphical interface
 menus. Because psppire provides no dialog or wizard for defining
 multi-record layouts, users must rely on the PSPP syntax engine. The
 pspp code can be entered and run in psppire in the Syntax Editor.</p>
-
-<p>SPSS also can read this type of data.</p>
 
 <p>Here are two screenshots of parts of the 1980 PUMS codebook showing
 two different record types (Person and Housing):</p>
@@ -188,7 +186,7 @@ be exported to a format which other programs can read. Exporting to CSV
 format, for example makes the data readable by many programs.</p>
 
 <h3>Tip: Every Record/Card Must be Read or Explicitly Skipped </h3> 
-<p>A multi‑record file is like a stack of playing cards. PSPP
+<p>A multi-record file is like a stack of playing cards. PSPP
 reads them in order, one record at a time, and each card is different. 
 There are two safe options to <em>not read every data record:</em></p>
 
@@ -201,17 +199,17 @@ There are two safe options to <em>not read every data record:</em></p>
 
 <p>Every record must be accounted for. Removing a record is like
 removing variables from the middle of a <code>DATA LIST FREE</code>
-statement — everything after the gap shifts left, and the data
+statement &ndash; everything after the gap shifts left, and the data
 becomes misaligned. In multi-record files, this misalignment appears
 vertically. Experience has shown that such misalignments can be
 very difficult to debug. So be careful in your setups.</p>
 
-<p>Multi‑record files follow a vertical, sequential
+<p>Multi-record files follow a vertical, sequential
 pattern that is not obvious at first glance. Without understanding the data
-file structure, it is easy to make assumptions that don’t match how
-these files must be read.</p>
+file structure, it is easy to make assumptions that don't match how
+these files <em>must be read</em>.</p>
 
-<p>This page shows how to read a multi‑record file with PSPP and export
+<p>This page shows how to read a multi-record file with PSPP and export
 the assembled dataset to CSV or SAV. Once in a modern format, the data
 can be used in modern analysis tools.</p>
 
@@ -249,11 +247,11 @@ SAVE OUTFILE='studydat_wide.sav'.
 <p>&nbsp;</p>
 <div>
 <a href="gif/multirecord.png">
-    <img src="gif/multirecord_small.png" alt="psppire running multirecord data read screenshot">
+    <img src="gif/multirecord_small.png" alt="psppire running a multi-record data read screenshot">
 </a>
 </div>
 
-<p> The above screenshot shows psppire reading the multi‑record
+<p> The above screenshot shows psppire reading the multi-record
 data using the DATA LIST FIXED command.  It displays the data
 editor, syntax editor, and output window stacked, just as in the <a
 href="https://knassen.github.io/personal-tech/pspp/pspp.html"> PSPP
@@ -453,7 +451,7 @@ still works well today. But because it relies on reading multiple
 records of data in the correct sequence, even a small slip can create
 problems that are hard to detect.</p>
 
-<p><strong>Just because it looks okay doesn’t always mean it is.</strong></p>
+<p><strong>Just because it looks okay doesn't always mean it is.</strong></p>
 
 <p>If a record is missing, out of order, or removed from the read
 pattern, the software doesn't complain. It simply reads the next
@@ -483,7 +481,7 @@ to look at it). <code>MRSETS</code> are primarily intended for
 compatibility with third‑party software that can read and use
 them.</p>
 
-<p>The following tiny dataset illustrates how multiple‑response sets
+<p>The following tiny dataset illustrates how multiple-response sets
 are defined. Each variable is coded 1/0 to indicate whether the item was
 selected. PSPP can store this MRSET definition in a system file, but
 PSPP does not use MRSETS in statistical procedures.</p>
@@ -616,7 +614,7 @@ list</a></p>
 </a>
 </p>
 <p style="font-size:80%;">
-Last Modified: Thu Oct 22 15:13:09 EDT 2026
+Last Modified: Wed Nov 25 12:41:52 EST 2026
 </p>
 </footer>
 </blockquote>
