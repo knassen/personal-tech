@@ -114,6 +114,11 @@ FILES</code> combines them into a single dataset by matching cases on
 <p>As shown above, I've sorted the two system files by PATID and saved
 them.  This ensures they are in PATID order.</p>
 
+<p>MATCH FILES requires that both datasets be sorted by the
+<code>BY</code> variable(s) before merging (<code>SORT CASES</code>). If
+the files aren't sorted, the data returned may not be what you
+expect.</p>
+
 <pre>
 MATCH FILES
   /FILE='psych.sav'
@@ -141,11 +146,6 @@ SAVE OUTFILE='merged.sav'.
 appears in the /FILE file but not one of the /TABLE files, <code>MATCH
 FILES</code> still produces a case, but variables from the missing data
 are set to system-missing.</p>
-
-<p>MATCH FILES requires that both datasets be sorted by the
-<code>BY</code> variable(s) before merging (<code>SORT CASES</code>). If
-the files aren't sorted, the data returned may not be what you
-expect.</p>
 
 <p>The dataset named on <code>/FILE</code> becomes the active dataset
 after the merge. Variables from each <code>/TABLE</code> file are
@@ -586,7 +586,7 @@ list</a></p>
 </a>
 </p>
 <p style="font-size:80%;">
-Last Modified: Thu Nov 12 19:38:11 EST 2026
+Last Modified: Fri Nov 27 15:06:13 EST 2026
 </p>
 </footer>
 </blockquote>
