@@ -18,7 +18,7 @@
 <main>
 <blockquote>
 
-<h1>Reading Data with Multiple Lines per Case in PSPP</h1>
+<h1>Reading Data with Multiple Lines per Case (Multi-Record Data) in PSPP</h1>
 <h2 class="skip">&nbsp;</h2>
 <hr style="height: 4px; width: 100%; margin-left:0px; margin-right:auto; background-color:black">
 
@@ -26,14 +26,15 @@
 
 <h3>What Are We Talking About Here?</h3>
 
-<p>Data where each case spans multiple physical lines is a fixed-width
-format in which the lines appear in a defined order and contain
-different kinds of information. This is the meaning of "multiple
-records" used here. This data format still appears today in industries
-where legacy reporting systems, long-running surveys, or fixed-width
-exports are produced, or where efficient storage is important. It's a
-very old format from the days of punched paper cards, mainframes, and
-old-style FORTRAN. PSPP can read these files with the proper setup.</p>
+<p>Data where a single case (subject, respondent, or observation)
+spans multiple physical lines is a fixed-width format in which the
+lines appear in a defined order and contain different kinds of
+information. This is the meaning of "multiple records" used here. This
+data format still appears today in industries where legacy reporting
+systems, long-running surveys, or fixed-width exports are produced, or
+where efficient storage is important. It's a very old format from the
+days of punched paper cards, mainframes, and old-style FORTRAN. PSPP can
+read these files with the proper setup.</p>
 
 <p>See also: <a href="pspp/pspp_multi.html#mrsets"><strong> Multiple Response
 Sets (<code>MRSETS</code>)</strong></a>, which is included below.</p>
@@ -51,12 +52,12 @@ Sets (<code>MRSETS</code>)</strong></a>, which is included below.</p>
 <p>Each line has a different record type with different kinds of
 information. This example has three lines of data for each subject.</p>
 
-<p>In this context, "multi-record" refers to classic SPSS/PSPP
-case-structure files &ndash; sometimes called multi-record, 
-multi-type record files, or multi-record hierarchical files 
-&ndash; where a single case spans MULTIPLE PHYSICAL RECORDS in the file, EACH
-WITH A DIFFERENT LAYOUT. PSPP can read this data with <code>DATA
-LIST FIXED</code> and <code>RECORDS=</code>.</p>
+<p>In this context, "multi-record" refers to the classic SPSS/PSPP
+case-structure files &ndash; sometimes called multi-record, multi-type
+record files, or multi-record hierarchical files &ndash; where a single
+case for a subject or observation spans MULTIPLE PHYSICAL RECORDS in
+the file, EACH WITH A DIFFERENT LAYOUT. PSPP can read this data with
+<code>DATA LIST FIXED</code> and <code>RECORDS=</code>.</p>
 
 <p>This is <em>not</em> the modern usage of "multi-record"
 to mean "multiple rows per ID" in a CSV or database table,
@@ -64,15 +65,6 @@ where every row has the same structure or schema. It also has
 nothing to do with multiple response sets (<code>MRSETS</code>)
 which are a completely different SPSS/PSPP feature also covered
 in this page.</p>
-
-<p>A common misconception is that PSPP lacks support for multi-record
-or case structure fixed-width data files. In reality, PSPP has long
-supported reading multi-record data using <code>DATA LIST FIXED</code>
-with <code>RECORDS=</code> and slash notation. <code>DATA LIST
-FIXED</code> does not appear in the psppire graphical interface
-menus. Because psppire provides no dialog or wizard for defining
-multi-record layouts, users must rely on the PSPP syntax engine. The
-pspp code can be entered and run in psppire in the Syntax Editor.</p>
 
 <p>Here are two screenshots of parts of the 1980 PUMS codebook showing
 two different record types (Person and Housing):</p>
@@ -89,24 +81,16 @@ two different record types (Person and Housing):</p>
 
 <p>The inclusion of a Record Type variable is a clue that this is
 multiple-record data. Person records are different from Housing records
-because they collect different types of data (age vs monthly rent,
-for example). They can be combined in a multi-record data file very
-easily</p>
+because they collect different types of data (age vs monthly rent, for
+example). PSPP reads these different record types and creates a single
+case containing all information for each subject.</p>
 
-<p>PSPP can read this kind of multi-record data directly. This page 
+<p>Thus, PSPP can read this kind of multi-record data directly. This page 
 shows how in two different examples. There is no need to preprocess this
-data to get it into a dataset.</p>
-
-<p>You may hear these referred to as multi-record case files,
-multi-record data files, <a href="pspp/pspp.html#stacked">stacked data
-in pspp.html</a>, or (historically) hierarchical data files. This format
-originated when data were stored on punched paper cards, which imposed a
-strict limit on how wide a single record could be. Instead of making each
-record wider, this format made it taller by spreading one case across
-multiple fixed-width records in a defined sequence of the case.</p>
+data to get it into a PSPP dataset.</p>
 
 <h3>Comparing Rectangular and Multi-line Data Used Today</h3>
-<p>Here is what modern data looks like most of the time:</p>
+<p>Here is what modern data may look like:</p>
 <pre>
 id,age,income,married
 101,34,55000,1
@@ -114,7 +98,7 @@ id,age,income,married
 103,41,72000,1
 </pre>
 
-<p>Or, if the data are multiple files by ID it might look like this:</p>
+<p>Or, if there are multiple observations by ID it might look like this:</p>
 <pre>
 id,visit,weight
 101,1,180
@@ -158,7 +142,7 @@ working with multi-record files. These files cannot be interpreted
 reliably without the accompanying documentation, and guessing the layout
 almost always leads to errors.</p>
 
-<p>Here is an example of multi-record data with 4 records of survey
+<p>Here is an example of multi-record survey data with 4 records of 
 data for two subjects:</p>
 <pre>
 044104101712288855439855238255785555221010000010000000005080
@@ -172,18 +156,19 @@ data for two subjects:</p>
 </pre>
 <p>
 Each block in the example above consists of four records or
-"cards." Single digit survey responses make it nearly impossible to tell
-which value belongs to which variable. Different variables appear on
-different records (or lines in the file), so this file cannot be read
-vertically as a simple rectangular dataset or CSV file. Avoid the
-common mistake of treating a multi-record file as a rectangular file
-of records to be read the same way.</p>
-<p>
-PSPP can handle this type of data by reading each record with a separate
-set of input statements for each record in the case. It then combines
-the values from all the records into a single (wide) case which can
-be exported to a format which other programs can read. Exporting to CSV
-format, for example makes the data readable by many programs.</p>
+"cards." Single digit survey responses are nearly impossible to discern
+which value belongs to which variable. And the variables are not defined
+in the data file. Different variables appear on different records (or
+lines in the file), so this file cannot be read vertically as a simple
+rectangular dataset or CSV file. Avoid the common mistake of treating
+a multi-record file as a rectangular file of records to be read the
+same way.</p> 
+
+<p> PSPP can handle this type of data by reading each record with a
+separate set of input statements for each record in the case. It then
+combines the values from all the records into a single (wide) case which
+can be exported to a format which other programs can read. Exporting to
+CSV format, for example makes the data readable by many programs.</p>
 
 <h3>Tip: Every Record/Card Must be Read or Explicitly Skipped </h3> 
 <p>A multi-record file is like a stack of playing cards. PSPP
@@ -191,27 +176,18 @@ reads them in order, one record at a time, and each card is different.
 There are two safe options to <em>not read every data record:</em></p>
 
 <ul>
-    <li><strong>Read every record</strong> and delete variables later if
+    <li><strong>1. Read every record</strong> and delete variables later if
         they are not needed. (Yes, this really is reading every record).</li>
-    <li><strong>Skip records correctly</strong> using a blank record
+    <li><strong>2. Skip records correctly</strong> using a blank record
         specification (for example: <code>/ / /</code>: slashes in <code>DATA
         LIST</code> skip records)</li> </ul>
 
-<p>Every record must be accounted for. Removing a record is like
-removing variables from the middle of a <code>DATA LIST FREE</code>
-statement &ndash; everything after the gap shifts left, and the data
-becomes misaligned. In multi-record files, this misalignment appears
-vertically. Experience has shown that such misalignments can be
-very difficult to debug. So be careful in your setups.</p>
-
-<p>Multi-record files follow a vertical, sequential
-pattern that is not obvious at first glance. Without understanding the data
-file structure, it is easy to make assumptions that don't match how
-these files <em>must be read</em>.</p>
-
-<p>This page shows how to read a multi-record file with PSPP and export
-the assembled dataset to CSV or SAV. Once in a modern format, the data
-can be used in modern analysis tools.</p>
+<p>Every record must be accounted for, in other words. Removing a
+record is like removing variables from the middle of a <code>DATA LIST
+FREE</code> statement &ndash; everything after the gap shifts left, and
+the data becomes misaligned. In multi-record files, this misalignment
+appears vertically. Experience has shown that such misalignments can be
+very difficult to debug cand correct. Be careful in your setups!</p>
 
 <p>Before looking at the PSPP commands, it helps to see the basic
 pattern of a multi-record file. Each record has its own layout, and PSPP
@@ -320,7 +296,7 @@ FIXED when reading the data.</p>
 </pre>
 
 <p>The two cases that were originally 4 records of data each have been
-turned into two cases of one row each. And you can see all the F1.0
+turned into two cases of one row each. And you can see the F1.0
 formats that read them. One column width for many variables.</p>
 
 <p>Moral to the story: <em>Yes, PSPP <strong>can</strong> read
@@ -614,7 +590,7 @@ list</a></p>
 </a>
 </p>
 <p style="font-size:80%;">
-Last Modified: Wed Nov 25 12:41:52 EST 2026
+Last Modified: Sat Nov 28 10:03:55 EST 2026
 </p>
 </footer>
 </blockquote>
