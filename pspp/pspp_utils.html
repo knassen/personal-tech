@@ -329,7 +329,7 @@ some test data.</p>
 
 <strong>Test Data</strong>
 <p>This illustrates using <code>INPUT PROGRAM</code> and a
-<code>LOOP</code> to create random data for testing the Cronbach's
+<code>LOOP</code> to <em>create random data</em> for testing the Cronbach's
 Alpha <code>Matrix</code> code. This data will change with each new
 session.</p>
 
@@ -521,14 +521,14 @@ END MATRIX.
 
 <h3>Verifying PSPP MAD Results</h3>
 
-<p>Independent numberical tools or external calculations were used
+<p>Independent numerical tools or external calculations were used
 only to validate that the PSPP <code>Matrix</code> implementation
 produces the correct strict MAD value. They are included here for
 completeness and transparency. PSPP users do not need these external
 tools&mdash;the <code>Matrix</code> program shown above computes the
 strict MAD directly.</p>
 
-<p>I. Independent verification code:</p>
+<p>I. Independent verification code in R:</p>
 <pre>
 mad(c(4,4,5,5,5,5,6,6,32))
 x &lt;- c(4, 4, 5, 5, 5, 5, 6, 6, 32)
