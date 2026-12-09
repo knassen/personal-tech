@@ -1,0 +1,468 @@
+<!DOCTYPE HTML>                                                                                                         
+
+<html lang="en">
+
+<head>
+     <base href="/personal-tech/"> 
+     <link rel="stylesheet" href="pspp/psppstyle.css"> 
+     <link rel="canonical" href="https://knassen.github.io/personal-tech/pspp/pspp_multi.html">
+     <meta name="viewport" content="width=device-width, initial-scale=1"> 
+     <meta name="description" content="PSPP Non-parametric procedures">
+     <meta name="keywords" content="PSPP NPAR TESTS non-parametric procedures">
+     <meta charset="utf-8">
+     <title>PSPP Non-parametric Tests</title>  
+</head>
+
+<body>
+
+<main>
+<blockquote>
+
+<h1>PSPP Non-parametric Tests</h1>
+<h2 class="skip">&nbsp;</h2>
+<hr style="height: 4px; width: 100%; margin-left:0px; margin-right:auto; background-color:black">
+
+<h2 id="npar-tests">How to Run NPAR TESTS (PSPP Non-parametric syntax)</h2>
+
+<p><strong>Nonparametric tests</strong> generally work on ranks rather
+than raw values, although some nonparametric procedures operate
+on counts, medians, or signs (such as the median or signs tests)
+instead. They make few assumptions about the data distributions, so if
+you have data that is not normally-distributed, consider a nonparametric
+test.</p>
+
+<p>PSPP includes exact methods for nonparametric tests when exact
+computation is feasible. Exact tests are useful for small samples where
+asymptotic approximations may not be reliable.</p>
+
+<p>The following examples show several commonly used nonparametric tests
+available in PSPP, including the Mann–Whitney U, Wilcoxon signed‑rank,
+Kruskal–Wallis, and Median tests. The first example is how to run the
+Mann-Whitney U test on two independent groups.</p>
+
+<p>The Mann-Whitney command cannot be found in the PSPPIRE Data Editor
+menus at <strong>Analyze-&gt;Non-Parametric Statistic. It is syntax
+only, but can be run in the Syntax Editor</strong>.</p>
+
+<h3>How to Compute the MANN-WHITNEY U (M-W) Test (Two Independent Groups)</h3>
+
+<p><strong>Code:</strong></p>
+<pre>
+DATA LIST LIST /score group.
+BEGIN DATA
+12 1
+15 1
+18 1
+20 1
+14 2
+17 2
+19 2
+22 2
+END DATA.
+
+NPAR TESTS
+  /MANN-WHITNEY = score BY group(1, 2).
+</pre>
+
+<p><strong>Output:</strong></p>
+
+<pre>
+DATA LIST LIST /score group.
+Reading free-form data from INLINE.
+╭────────┬──────╮
+│Variable│Format│
+├────────┼──────┤
+│score   │F8.0  │
+│group   │F8.0  │
+╰────────┴──────╯
+BEGIN DATA
+12 1
+15 1
+18 1
+20 1
+14 2
+17 2
+19 2
+22 2
+END DATA.
+
+NPAR TESTS
+  /MANN-WHITNEY = score BY group(1, 2).
+                 Ranks
+╭───────────┬─┬─────────┬────────────╮
+│           │N│Mean Rank│Sum of Ranks│
+├───────────┼─┼─────────┼────────────┤
+│score 1.00 │4│     4.00│       16.00│
+│      2.00 │4│     5.00│       20.00│
+│      Total│8│         │            │
+╰───────────┴─┴─────────┴────────────╯
+                       Test Statistics
+╭─────┬──────────────┬──────────┬────┬──────────────────────╮
+│     │Mann-Whitney U│Wilcoxon W│  Z │Asymp. Sig. (2-tailed)│
+├─────┼──────────────┼──────────┼────┼──────────────────────┤
+│score│          6.00│     16.00│-.58│                  .564│
+╰─────┴──────────────┴──────────┴────┴──────────────────────╯
+</pre>
+
+<p>PSPP will report:</p>
+
+<p>The U statistic, the Z value, the asymptotic significance and,
+when requested using the <code>/EXACT</code> subcommand, the exact
+significance.</p>
+
+<p>A small p‑value indicates that the two groups differ in their
+distributions. A large p-value suggest that that two groups don't
+differ.</p>
+
+<h3>How to Compute the WILCOXON SIGNED-RANK (Matched Pairs)</h3>
+
+<p>The Wilcoxon signed‑rank test compares two related measurements
+from the same subjects. It is a nonparametric alternative to the
+paired‑samples t‑test.</p>
+
+<p>This command appears in the PSPPIRE Data Editor menus at <strong>Analyze-&gt;
+    Non-Parametric Statistics-&gt;2 Related Samples</strong> and select Wilcoxon.</p>
+
+<img src="pspp/wilcoxon2sample.png" alt="Wilcoxon Signed Rank (2 sample)">
+
+<p><strong>Code:</strong></p>
+
+<pre>
+DATA LIST LIST /before after.
+BEGIN DATA
+12 15
+18 20
+14 17
+19 21
+16 18
+END DATA.
+
+NPAR TESTS
+  /WILCOXON = before WITH after (PAIRED).
+</pre>
+
+<p><strong>Output:</strong></p>
+
+<pre>
+DATA LIST LIST /before after.
+Reading free-form data from INLINE.
+╭────────┬──────╮
+│Variable│Format│
+├────────┼──────┤
+│before  │F8.0  │
+│after   │F8.0  │
+╰────────┴──────╯
+BEGIN DATA
+12 15
+18 20
+14 17
+19 21
+16 18
+END DATA.
+
+NPAR TESTS
+  /WILCOXON = before WITH after (PAIRED).
+                          Ranks
+╭─────────────────────────────┬─┬─────────┬────────────╮
+│                             │N│Mean Rank│Sum of Ranks│
+├─────────────────────────────┼─┼─────────┼────────────┤
+│before - after Negative Ranks│5│     3.00│       15.00│
+│               Positive Ranks│0│      NaN│         .00│
+│               Ties          │0│         │            │
+│               Total         │5│         │            │
+╰─────────────────────────────┴─┴─────────┴────────────╯
+            Test Statistics
+╭──────────────────────┬──────────────╮
+│                      │before - after│
+├──────────────────────┼──────────────┤
+│Z                     │         -2.07│
+│Asymp. Sig. (2-tailed)│          .038│
+╰──────────────────────┴──────────────╯
+</pre>
+
+<p>PSPP reports: </p>
+<ul>
+    <li>the Z statistic</li>
+    <li>the number of positive ranks, negative ranks, and ties</li>
+    <li>the sum of ranks and mean ranks for each direction</li>
+</ul>
+
+<p>PSPP reports the Z value, along with the mean ranks and sum of
+ranks for positive and negative differences.  In this example all
+differences are negative, so PSPP will show zero positive ranks and a
+nonzero sum of negative ranks. Exact significance values are available when
+requested using the /EXACT subcommand.</p>
+
+<p>A small p‑value indicates that the paired measurements differ
+systematically.</p>
+
+<h3>How to Compute a One-Sample Wilcoxon Test (Special Case of Paired Samples)</h3>
+
+<p>PSPP does not provide a separate one‑sample Wilcoxon command.
+However, the one‑sample test is a special case of the paired Wilcoxon
+signed‑rank test (Conover, Practical Nonparametric Statistics, 1971).</p>
+
+<p>To test whether the median of a single variable equals a hypothesized
+value, compute a constant variable equal to the hypothesized value and
+use the paired form of the test:</p>
+
+<strong>PSPP Syntax:</strong>
+<pre>
+DATA LIST LIST /score.
+BEGIN DATA
+12
+15
+18
+14
+17
+END DATA.
+
+COMPUTE null = 15.
+NPAR TESTS
+  /WILCOXON = score WITH null (PAIRED).
+</pre>
+
+<strong>PSPP Output:</strong>
+<pre>
+Reading free-form data from INLINE.                                                                                     
++--------+------+
+|Variable|Format|
++--------+------+
+|score   |F8.0  |
++--------+------+
+
+                         Ranks
++---------------------------+-+---------+------------+
+|                           |N|Mean Rank|Sum of Ranks|
++---------------------------+-+---------+------------+
+|score - null Negative Ranks|2|     2.25|        4.50|
+|             Positive Ranks|2|     2.75|        5.50|
+|             Ties          |1|         |            |   
+|             Total         |5|         |            |   
++---------------------------+-+---------+------------+
+
+           Test Statistics
++----------------------+------------+
+|                      |score - null|
++----------------------+------------+
+|Z                     |        -.18|
+|Asymp. Sig. (2-tailed)|        .854|
++----------------------+------------+
+</pre>
+
+<p>This produces the same signed‑rank statistics as the one‑sample Wilcoxon test.</p>
+
+<h3>Verifying PSPP One-Sample Wilcoxon Results</h3>
+
+<p>R verification code:</p>
+<pre>
+&gt; 
+&gt; x &lt;- c(12, 15, 18, 14, 17) 
+&gt; wilcox.test(x, mu = 15, exact = FALSE, correct = FALSE)
+
+    Wilcoxon signed rank test
+
+data:  x
+V = 5.5, p-value = 0.8539
+alternative hypothesis: true location is not equal to 15
+
+&gt;
+&gt; proc.time()
+   user  system elapsed 
+  0.089   0.049   0.127 
+</pre>
+
+<p>SAS and Python do not compute the Wilcoxon Signed‑Rank test for
+very small samples containing zero differences. PSPP and R both compute
+the test and produce identical results, confirming the correctness of
+PSPP’s paired‑with‑constant method.</p>
+
+<p>Fortunately R, with some convincing, does produce the results that
+PSPP produces.</p>
+
+<p>This also shows that you need enough sample size to compute some
+statistics, and both SAS and Python complain if the sample size is
+small.</p>
+
+<h3>How to Run the KRUSKAL-WALLIS Test</h3>
+
+<p>The Kruskal–Wallis test compares three or more independent groups
+using ranked data. It is a nonparametric alternative to one‑way ANOVA.</p>
+
+<p>This command can be found in the PSPPIRE Data Editor menus at
+<strong>Analyze-&gt; Non-Parametric Statistics-&gt;K Independent Samples</strong> and
+select Kruskal-Wallis H.</p>
+
+<pre>
+DATA LIST LIST /score group.
+BEGIN DATA
+12 1
+15 1
+18 1
+14 2
+17 2
+19 2
+20 3
+22 3
+24 3
+END DATA.
+</pre>
+
+<p><strong>Output:</strong></p>
+<pre>
+NPAR TESTS
+  /KRUSKAL-WALLIS = score BY group(1, 3).
+
+DATA LIST LIST /score group.
+Reading free-form data from INLINE.
+╭────────┬──────╮
+│Variable│Format│
+├────────┼──────┤
+│score   │F8.0  │
+│group   │F8.0  │
+╰────────┴──────╯
+BEGIN DATA
+12 1
+15 1
+18 1
+14 2
+17 2
+19 2
+20 3
+22 3
+24 3
+END DATA.
+
+NPAR TESTS
+  /KRUSKAL-WALLIS = score BY group(1, 3).
+            Ranks
+╭──────────────┬─┬─────────╮
+│              │N│Mean Rank│
+├──────────────┼─┼─────────┤
+│score     1.00│3│     3.00│
+│          2.00│3│     4.00│
+│          3.00│3│     8.00│
+│      Total   │9│         │
+╰──────────────┴─┴─────────╯
+  Test Statistics
+╭───────────┬─────╮
+│           │score│
+├───────────┼─────┤
+│Chi-Square │ 5.60│
+│df         │    2│
+│Asymp. Sig.│ .061│
+╰───────────┴─────╯
+</pre>
+
+<p>PSPP reports the Chi‑square statistic, the mean ranks for each
+group, and the asymptotic significance.  Exact significance values are
+available only when requested using the /EXACT subcommand.</p>
+
+<p>A small p‑value indicates evidence that at least one group differs
+from the others in its distribution. A large p-value indicates no
+evidence that the two groups differ.</p>
+
+<h3>How to Compute the MEDIAN TEST</h3>
+
+<p>The Median test compares two independent groups by splitting the
+combined data at the overall median and testing whether the groups
+differ in how many observations fall above or below that median. It is a
+simple nonparametric alternative to the independent‑samples t‑test.</p>
+
+<p>This command can be found in the PSPPIRE Data Editor menus at
+<strong>Analyze-&gt;Non-Parametric Statistics-&gt;K Independent Samples</strong> and
+select Median.</p>
+
+<p><strong>Code:</strong></p>
+<pre>
+DATA LIST LIST /score group.
+BEGIN DATA
+12 1
+15 1
+18 1
+20 1
+14 2
+17 2
+16 2
+16 2
+END DATA.
+NPAR TESTS
+  /MEDIAN = score BY group(1, 2).
+</pre>
+
+<p><strong>Output:</strong></p>
+<pre>
+DATA LIST LIST /score group.
+Reading free-form data from INLINE.
+╭────────┬──────╮
+│Variable│Format│
+├────────┼──────┤
+│score   │F8.0  │
+│group   │F8.0  │
+╰────────┴──────╯
+BEGIN DATA
+12 1
+15 1
+18 1
+20 1
+14 2
+17 2
+16 2
+16 2
+END DATA.
+NPAR TESTS
+  /MEDIAN = score BY group(1, 2).
+        Frequencies
+╭──────────────┬─────────╮
+│              │  group  │
+│              ├────┬────┤
+│              │1.00│2.00│
+├──────────────┼────┼────┤
+│score &gt; Median│   2│   1│
+│      ≤ Median│   2│   3│
+╰──────────────┴────┴────╯
+              Test Statistics
+╭─────┬─┬──────┬──────────┬──┬───────────╮
+│     │N│Median│Chi-Square│df│Asymp. Sig.│
+├─────┼─┼──────┼──────────┼──┼───────────┤
+│score│8│ 16.00│       .53│ 1│       .465│
+╰─────┴─┴──────┴──────────┴──┴───────────╯
+</pre>
+
+<p>PSPP reports:</p>
+<ul>
+    <li> the overall median</li>
+    <li> the counts above and below the median for each group</li>
+    <li> the Chi‑square statistic</li>
+    <li> the asymptotic significance</li>
+</ul>
+
+<p>Exact significance values are available only when requested using the
+/EXACT subcommand.</p>
+
+<hr style="height: 4px; width: 100%; margin-left:0px; margin-right:auto; background-color:black">
+
+<p><strong>Feedback</strong></p>
+
+<p>If you have suggestions, comments, or corrections,
+you can open an issue on the Github repository 
+<a href="https://github.com/knassen/personal-tech/issues"> Issues list</a></p>
+
+<footer>
+   <p>© 2026, Kent Nassen</p>
+
+   <p>
+   <a href="/personal-tech/pspp/pspp.html">
+       <img src="/personal-tech/gif/arrwback.gif" alt=""> 
+       Back to PSPP Page
+   </a>
+   </p>
+   <p style="font-size:80%;">
+   Last Modified: Wed Dec  9 13:37:33 EST 2026
+   </p>
+</footer>
+</blockquote>
+</main>
+</body>
+</html>  
+
