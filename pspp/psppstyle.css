@@ -115,9 +115,9 @@ pre {
   flex-direction: row;
   flex-wrap: nowrap;
   justify-content: center;
-  gap: 1.7em;
+  gap: 1.3em;
   text-align: center;
-  font-size: 100%;
+  font-size: 80%;
   font-weight: bold;
   margin: 0.5em 0;
 }
