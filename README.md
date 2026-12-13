@@ -14,9 +14,11 @@ processing tasks, information about the old Aurora Text Editor, vi and
 vim editor pages, links to Unix/Linux sites, links related to Apple 2 
 sites, and statistical links.
 
-For a PSPP guide with code examples (DATA LIST, REGRESSION, 
-CROSSTABS, graphics, multi-record data) and notes, and see: 
-https://knassen.github.io/personal-tech/pspp/pspp.html.
+For a PSPP guide with code examples (DATA LIST, REGRESSION,
+CROSSTABS, graphics, merge/combine data, multi-record
+data, statistics, non-parametrics) and notes, and see:
+https://knassen.github.io/personal-tech/pspp/pspp.html and my
+other PSPP pages.
 
 ### Feedback
 If you have ideas or corrections for any of the pages in this repository, please open an issue:
