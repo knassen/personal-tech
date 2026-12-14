@@ -441,13 +441,16 @@ NPAR TESTS
     <li> the asymptotic significance</li>
 </ul>
 
-<p>Asymptotic significance values are based on a large sample approximation
-or a test statistic's true probability distribution. Thus they are not
-exact. If your sample size is large enough it should be close to the exact
-p-value.</p>
+<p>Asymptotic significance values are based on a large sample
+approximation of a test statistic's true probability distribution, so
+they are not exact. If your sample size is large enough it should be
+close to the exact p-value. If you don't have a large sample size you
+might consider using exact significance.</p>
 
-<p>Exact significance values are available only when requested using the
-/EXACT subcommand.</p>
+<p>Exact significance values are available only when requested
+using the code <code>/EXACT</code> subcommand. Keep in mind that
+<code>/EXACT</code> can use a lot of computing resources on larger
+datasets.</p>
 
 <hr style="height: 4px; width: 100%; margin-left:0px; margin-right:auto; background-color:black">
 <div class="pspp-index">   
@@ -477,7 +480,7 @@ you can open an issue on the Github repository
    </a>
    </p>
    <p style="font-size:80%;">
-   Last Modified: Sun Dec 13 20:16:57 EST 2026
+   Last Modified: Sun Dec 13 22:18:15 EST 2026
    </p>
 </footer>
 </blockquote>
