@@ -7,11 +7,10 @@
      <link rel="stylesheet" href="pspp/psppstyle.css"> 
      <link rel="canonical" href="https://knassen.github.io/personal-tech/pspp/pspp_analysis2.html">
      <meta name="viewport" content="width=device-width, initial-scale=1"> 
-     <meta name="description" content="PSPP Inferential & Modeling Procedures T-TEST ONEWAY REGRESSION ANOVA RELIABILITY">
-     <meta name="keywords" content="PSPP T-TEST ONEWAY REGRESSION ANOVA RELIABILITY">
+     <meta name="description" content="GNU PSPP Inferential & Modeling Procedures T-TEST ONEWAY REGRESSION ANOVA RELIABILITY">
+     <meta name="keywords" content="GNU PSPP T-TEST ONEWAY REGRESSION ANOVA RELIABILITY">
      <meta charset="utf-8">
-     <title>PSPP Inferential and Modeling Procedures -- T-TEST, ANOVA,
-      REGRESSION & GLM</title>  
+     <title>GNU PSPP Inferential & Modeling Syntax: T-TEST, ANOVA, REGRESSION & GLM</title>
 </head>
 
 <body>
@@ -26,7 +25,7 @@
   <ul>
   <li><a href="#t-test">T‑TEST</a></li>
   <li><a href="#oneway">ONEWAY ANOVA</a></li>
-  <li><a href="#onewayglm">ONEWAY ANOVA IN GLM</a></li>
+  <li><a href="#onewayglm">GLM ONEWAY ANOVA</a></li>
   <li><a href="#regression">LINEAR REGRESSION</a></li>
   <li><a href="#factor">FACTOR ANALYSIS</a></li>
   <li><a href="#reliability">RELIABILITY</a></li>
@@ -48,7 +47,8 @@ directly to your own data.</p>
 syntax. The PSPP gui is shown in screenshots for locating the procedures
 and entering variable names and options. All examples, instructions, and
 workflows on this page use PSPP syntax although the screenshots of the
-psppire menus do help. </p>
+psppire menus do help. All pspp code can be run in the psppire Syntax
+Editor.</p>
 
 <p>A short example of PSPP syntax for running a t‑test is:</p>
 
@@ -79,10 +79,10 @@ group  score  pretest  posttest
 
 <h3><strong>How to Run the One-sample T-test</strong></h3>
 
-<p>This command can be found in the PSPPIRE GUI Data Editor menu at
+<p>The T-test command can be found in the PSPPIRE GUI Data Editor menu at
 <strong>Analyze-&gt;Compare Means-&gt;One Sample T Test</strong>.</p>
 
-<img src="pspp/onesamplettest.png" alt="one sample t-test">
+<img src="pspp/onesamplettest.png" alt="one sample t-test in psppire">
 
 <p>Code:</p>
 <pre>
@@ -154,10 +154,11 @@ T-TEST
 
 <h3><strong>How to Do the Independent Samples T-Test</strong></h3>
 
-<p>This command can be found in the PSPPIRE Data Editor menus at <strong>Analyze-&gt;
-Compare Means-&gt;Independent Samples T Test</strong>.</p>
+<p>The Independent Samples T-test command can be found in the PSPPIRE
+Data Editor menus at <strong>Analyze-&gt; Compare Means-&gt;Independent
+Samples T Test</strong>.</p>
 
-<img src="pspp/independentsamplest.png" alt="independent samples t-test">
+<img src="pspp/independentsamplest.png" alt="independent samples t-test in psppire">
 
 <pre>
 T-TEST
@@ -185,8 +186,9 @@ T-TEST
 </pre>
 <h3><strong>How to Do the Paired Samples T-test</strong></h3>
 
-<p>This command can be found in the PSPPIRE Data Editor menus at <strong>Analyze-&gt;
-Compare Means-&gt;Paired Samples T Test</strong>.</p>
+<p>The Paired Samples T-test command can be found in the PSPPIRE Data
+Editor menus at <strong>Analyze-&gt; Compare Means-&gt;Paired Samples T
+Test</strong>.</p>
 
 <img src="pspp/pairedsamples_ttest.png" alt="paired samples t-test">
 
@@ -219,9 +221,9 @@ T-TEST
 ╰─────────────────────────┴─────┴──────────────┴─────────┴─────────────────────┴────────────────────┴─────┴──┴───────────────╯
 </pre>
 
-<p>The T‑test compares means and reports whether the observed difference
-is larger than what would be expected by chance. PSPP reports the
-t‑value, degrees of freedom, and the two‑tailed significance
+<p>The T‑test command compares means and reports whether the observed
+difference is larger than what would be expected by chance. PSPP reports
+the t‑value, degrees of freedom, and the two‑tailed significance
 level (p‑value). A small p‑value indicates that the difference
 between means is unlikely to be due to sampling variation alone. For
 independent‑samples tests, PSPP also reports Levene’s test for
@@ -239,14 +241,15 @@ is the simplest form of ANOVA and is useful when you have one factor
 the standard ANOVA table along with optional descriptive statistics,
 homogeneity tests, and post‑hoc comparisons.</p>
 
-<p>The PSPP GUI (psppire) does not allow the setting of the alpha
-value for Tukey's HSD. It always defaults to alpha = .05. If you
-use the command line, you can set it manually, or if you paste the
-code into the Syntax Editor in the GUI, you can modify it there (add
-<code>ALPHA(.05)</code>).</p>
+<p><strong>Workflow Tip:</strong>The PSPP GUI (psppire) does not allow
+the setting of the alpha value for Tukey's HSD. It always defaults to
+alpha = .05. If you use the command line or the Syntax Editor, you can
+set it manually, or if you paste the code into the Syntax Editor in the
+GUI, you can modify it there (add <code>ALPHA(.05)</code>).</p>
 
 <p>This shows that the PSPP GUI can run all PSPP commands, including
-those not in the GUI menus. You run them in the Syntax Editor, though.</p>
+those not in the GUI menus. In the GUI, they run them in the Syntax
+Editor, though.</p>
 
 <code>ONEWAY</code> operates on the active dataset, so you must read
 data into PSPP before running the procedure. Once the data is loaded,
@@ -256,7 +259,7 @@ determine whether any differences are statistically significant.
 <p>Using psppire for Oneway: Run a one-way ANOVA through <strong>Analyze-&gt; 
 Compare Means -&gt;One-Way ANOVA</strong>.</p>
 
-<img src="pspp/onewayanova.png" alt="oneway anova">
+<img src="pspp/onewayanova.png" alt="oneway anova in psppire">
 
 <p>PSPPIRE supports selecting the dependent variable and factor,
 requesting descriptive statistics, and choosing post‑hoc
@@ -370,15 +373,16 @@ family 2 and 3. But family 1 and 2 do not differ significantly.</p>
 <code>GLM</code> procedure. <code>GLM</code> stands for <em>General
 Linear Model</em>. For a single factor the model is the same as for the
 <code>ONEWAY</code> command. <code>GLM</code> doesn't have all the extra
-statistics and comparisons, though.</p>
+statistics and comparisons of <code>ONEWAY</code>, though.</p>
 
-<p>PSPPIRE does not have a menu for GLM. Thus in order to run this command
-it needs to be entered in the Syntax Editor and Run from there.</p>
+<p>PSPPIRE does not have a psppire menu for GLM. Thus, in order to run
+this command, it needs to be entered in the Syntax Editor and Run from
+there.</p>
 
-<p>Also note that pspp's GLM procedure only handles categorical fixed
-effect factors, so it works fine for factorial ANOVA, but not for a
-regression using scalar/continuous factors. If you need that, pspp's
-regression procedure works.</p>
+<p><strong>Workflow Tip:</strong>Also note that pspp's GLM procedure
+only handles categorical fixed effect factors, so it works fine for
+factorial ANOVA, but not for a regression using scalar/continuous
+factors. If you need that, pspp's regression procedure works.</p>
 
 <pre>
 DATA LIST LIST /group score hours gpa passed major age.
@@ -446,7 +450,7 @@ Reading free-form data from INLINE.
 </pre>
 
 <p>GLM includes an Intercept term that <code>ONEWAY</code> does not
-display, but ANOVA results are identical when the intercept is left in.
+display, but the ANOVA results are identical when the intercept is left in.
 On this dataset both procedures give F = 18.45 with 2 and 6 degrees of
 freedom) and p=0.003.</p>
 
@@ -495,7 +499,7 @@ Regression-&gt;Linear</strong>.</p>
 <p>This is what the psppire Regression menu along with the sub-menu Statistics
 looks like.</p>
 
-<img src="pspp/regression_menu1.png" alt="pspp regression menu w/statistics">
+<img src="pspp/regression_menu1.png" alt="pspp regression menu w/statistics in psppire">
 
 <p><strong>Regression Menu with Statistics Menu</strong>
 
@@ -615,7 +619,7 @@ DISPLACEMENT, HORSEPOWER, WEIGHT, ACCELERAION, MODELYEAR, and
 ORIGIN are the independent variables (what we measured and hope will
 predict mpg).</p>
 
-<img src="pspp/regression_menu.png" alt="pspp regression menu">
+<img src="pspp/regression_menu.png" alt="pspp regression menu in psppire">
 <p><strong>Regression Menu</strong></p>
 
 <p><strong>Code</strong></p>
@@ -774,7 +778,7 @@ Equamax).  </p>
 <p>This command can be found in the PSPPIRE Data Editor menus at <strong>Analyze-&gt;
 Factor Analysis</strong>.</p>
 
-<img src="pspp/factor.png" alt="factor analysis menu">
+<img src="pspp/factor.png" alt="factor analysis menu in psppire">
 
 <p><strong>Code</strong></p>
 <pre>
@@ -854,7 +858,7 @@ See factor-1.png for a chart.
 +-------------+----+----+
 </pre>
 
-<img src="pspp/factor-1.png" alt="scree plot">SCREE plot of Eigenvalues.
+<img src="pspp/factor-1.png" alt="scree plot of eigenvalues for factor analysis">SCREE plot of Eigenvalues.
 
 <h2 id="reliability">How to Run a RELIABILITY Analysis</h2>
 
@@ -870,7 +874,7 @@ command line.</p>
 
 <p>Here is the psppire Reliability Analysis menu.</p>
 
-<img src="pspp/reliability_menu.png" alt="pspp reliability menu">
+<img src="pspp/reliability_menu.png" alt="pspp reliability menu in psppire">
 
 <p><strong>Reliability Analysis Menu</strong></p>
 
@@ -946,7 +950,7 @@ list</a></p>
 
 <p>
 <a href="https://knassen.github.io/personal-tech/pspp/pspp.html">
-    <img src="/personal-tech/gif/arrwback.gif" alt="">
+    <img src="/personal-tech/gif/arrwback.gif" alt="back arrow">
     Back to Main PSPP Page
 </a>
 </p>
