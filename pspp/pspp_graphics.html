@@ -18,6 +18,17 @@
 <blockquote>
 
 <h1>PSPP Graphics for Plotting Data: Examples and Notes</h1>
+<nav>
+<h3 id="Top">Navigational Index</h3>
+<strong>Graphics, Charts, and Plots</strong>
+<ul>
+  <li><a href="#scatterplot">Scatterplot</a></li>
+  <li><a href="#histogram">Histogram</a></li>
+  <li><a href="#barchart">Bar Chart</a></li>
+  <li><a href="#piechart">Pie Chart</a></li>
+  <li><a href="#normalityplots">Normality Plots</a></li>
+  </ul>
+</nav>
 
 <p>PSPP seems to have a limited list of built‑in graphs if you look
 only at the Graphs menu of the psppire GUI. However, PSPP can create
@@ -34,7 +45,7 @@ this case.</p>
 
 <hr style="height: 4px; width: 100%; margin-left:0px; margin-right:auto; background-color:black">
 
-<h2>How to Make a Scatterplot of predicted vs residuals.</h2>
+<h2 id="scatterplot">How to Make a Scatterplot of predicted vs residuals.</h2>
 
 <p>Here is an example of plotting residuals and predicted values from
 a linear regression. Residuals should be more or less randomly distributed.
@@ -87,7 +98,7 @@ always produces a simple bivariate scatterplot.</p>
 <p>See Also: <a href="pspp/pspp_analysis2#regression">PSPP Inferential and Modeling 
 Procedures</a> which has the Linear Regression that produced this plot data.</p>
 
-<h2>How to Make a Histogram with PSPP</h2>
+<h2 id="histogram">How to Make a Histogram with PSPP</h2>
 
 <p>PSPP produces other types of plots, including histograms and bar
 charts.  The next example is the histogram using the <code>GRAPH</code>
@@ -149,7 +160,7 @@ Analyze-&gt;Descriptive Statistics-&gt;Frequencies-&gt;Charts</strong>
 options menu.</p> 
 <img src="pspp/freq_graphs.png" alt="psppire Frequencies Charts menu"> 
 
-<h2>How to Make a Bar Chart with PSPP</h2>
+<h2 id="barchart">How to Make a Bar Chart with PSPP</h2>
 
 <p>Here is an example of a bar chart of the number of cylinders in
 the engines of the cars from the auto-mpg dataset. You can see that
@@ -175,7 +186,7 @@ Analyze-&gt;Descriptive Statistics-&gt;Frequencies-&gt;Charts</strong>
 options menu.</p> 
 <img src="pspp/freq_graphs.png" alt="psppire Frequencies Charts menu"> 
 
-<h2>Creating a Pie Chart with PSPP's FREQUENCIES Procedure</h2>
+<h2 id="piechart">Creating a Pie Chart with PSPP's FREQUENCIES Procedure</h2>
 
 <p>This example will use the auto-mpg data set again. For the pie chart
 the cylinders variable will be plotted.  Cylinders are limited, so make
@@ -234,7 +245,7 @@ See piechart-1.png for a chart.
 <p>4-cylinder cars outnumber 6- and 8-cylinder cars in this dataset.
 This is plain from looking at the pie chart.</p>
 
-<h2>Creating a Boxplot with PSPP's EXAMINE Procedure</h2>
+<h2 id="boxplot">Creating a Boxplot with PSPP's EXAMINE Procedure</h2>
 <p>This example will again use the auto-mpg data. The box plot will
 be done for the mpg variable, which is the dependent variable in the
 regression we did earlier with the auto-mpg data.</p>
@@ -370,7 +381,7 @@ procedure. The Not Implemented list in the manual explicity states that
 the <code>STEMLEAF</code> command &ndash; used to plot a stem and leaf
 display &ndash; is not implemented.</p>
 
-<h2>Using PSPP's EXAMINE Command for Normality Diagnostic Plots</h2>
+<h2 id="normalityplots">Using PSPP's EXAMINE Command for Normality Diagnostic Plots</h2>
 <p>PSPP's <code>EXAMINE</code> command has a /PLOT subcommand that can
 generate several diagnostic graphs, including a Normal Q-Q plot and a
 spread-level plot which PSPP labels as a detrended normal Q-Q plot by
