@@ -450,12 +450,14 @@ Reading free-form data from INLINE.
 </pre>
 
 <p>GLM includes an Intercept term that <code>ONEWAY</code> does not
-display, but the ANOVA results are identical when the intercept is left in.
-On this dataset both procedures give F = 18.45 with 2 and 6 degrees of
-freedom) and p=0.003.</p>
+display, but the ANOVA results are identical when the intercept is left
+in.  On this dataset both procedures give F = 18.45 with 2 and 6 degrees
+of freedom) and p=0.003.</p>
 
 <p>The default sum of squares are SSTYPE 3. Types 1 and 2 are also
-available as options to the GLM command.</p>
+available as options to the <code>GLM</code> command. These can be
+selected in the GLM command via <code>/METHOD=SSTYPE(type)</code>, for
+example <code>/METHOD=SSTYPE(1)</code>.</p>
 
 <p>Yes, GLM has a subcommand to remove the intercept, but doing so
 changes the model and the results dramatically. Keeping the intercept
