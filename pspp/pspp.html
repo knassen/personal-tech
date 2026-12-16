@@ -7,10 +7,10 @@
      <link rel="stylesheet" href="pspp/psppstyle.css"> 
      <link rel="canonical" href="https://knassen.github.io/personal-tech/pspp/pspp.html">
      <meta name="viewport" content="width=device-width, initial-scale=1"> 
-     <meta name="description" content="Practical PSPP guide with syntax examples for DATA LIST, COMPUTE, functions, implied decimal data.">
+     <meta name="description" content="A practical PSPP guide covering the PSPPIRE interface, helpful notes, and syntax examples for running any PSPP command—including DATA LIST and COMPUTE.">
      <meta name="keywords" content="PSPP Guide Syntax"> 
      <meta charset="utf-8">
-     <title>PSPP Syntax: Examples and Notes</title>  
+     <title>PSPP Syntax &amp; PSPPIRE: Examples & Notes</title>
 </head>
 
 <body>
@@ -20,8 +20,45 @@
 
 <hr style="height: 4px; width: 100%; margin-left:0px; margin-right:auto; background-color:black">
 
-<h1>PSPP Syntax: Examples and Notes</h1>
-<p>A practical guide to PSPP syntax and psppire commands for data analysis.</p>
+<h1>PSPP Syntax &amp; PSPPIRE: Examples and Notes</h1>
+<p>This is a practical guide to PSPP syntax and psppire commands for data analysis.</p>
+
+<h2>SPSS vs. PSPP: Key Differences</h2>
+<p>Compared to SPSS, PSPP is free and open-source, while IBM SPSS is
+commercial software.
+
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>PSPP</th>
+      <th>IBM SPSS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Cost &amp; License</strong></td>
+      <td>Free (GNU open-source)</td>
+      <td>Paid commercial license / subscription</td>
+    </tr>
+    <tr>
+      <td><strong>Interface</strong></td>
+      <td>PSPPIRE graphical editor + command syntax</td>
+      <td>Full GUI + command syntax</td>
+    </tr>
+    <tr>
+      <td><strong>File Compatibility</strong></td>
+      <td>Reads/writes SPSS <code>.sav</code> and <code>.por</code> files</td>
+      <td>Native <code>.sav</code>, <code>.por</code>, and proprietary formats</td>
+    </tr>
+    <tr>
+      <td><strong>Statistical Scope</strong></td>
+      <td>Core descriptive, t-tests, ANOVA, regression, non-parametrics</td>
+      <td>Extensive advanced models, add-on modules, custom scripting</td>
+    </tr>
+  </tbody>
+</table>
+
 
 <p>PSPP is a free, open-source statistical software, and an alternative
 to SPSS. It supports many of the same statistical and data-management
@@ -221,12 +258,13 @@ and Variable View tabs at the bottom left of the window, respectively.</p>
     <img src="gif/psppire_ex1_small.png" alt="psppire screenshot" class="thumb-left">
 </a>
 
-<p><strong>psppire: The Graphical Interface for pspp</strong></p>
-<p>psppire is a graphical interface for the PSPP engine. It’s useful
-for exploring data, running common procedures, and generating basic
-commands (using the Paste button). Many users begin in psppire and use the generated commands
-in the Syntax Editor as a basis for modifying their program file for
-further analysis.</p>
+<h2>psppire: The Graphical Interface for pspp</h2>
+
+<p><strong>psppire</strong> is a graphical interface for the PSPP
+engine. It’s useful for exploring data, running common procedures, and
+generating basic commands (using the Paste button). Many users begin in
+psppire and use the generated commands in the Syntax Editor as a basis
+for modifying their program file for further analysis.</p>
 
 <p>Some PSPP commands and options are not available in the psppire
 menus. When features that the GUI doesn’t expose are needed, commands
@@ -268,17 +306,17 @@ than the menus provide.</p>
 <p>I renamed my start menu shortcut to "PSPP GUI" so it's clear what it
 is running, but doing that is beyond the scope of this page.</p>
 
-<h2>psppire Syntax Editor - How to Open It</h2>
+<h2>How to Open the Syntax Editor in PSPPIRE</h2>
 
-<p>A new PSPP program can be created using using
+<p>A new PSPP program can be created using
 <strong>File-&gt;New-&gt;Syntax</strong> which opens an empty Syntax
 Editor window where commands can be entered and executed.  The
 <strong>Run</strong> menu executes the commands in the window, either
 all code in the Editor or the selected code.  Files should be saved if
 they will be used later.</p>
 
-<img src="pspp/syntax_editor.png" alt="psppire syntax editor"> <p><strong>Syntax 
-Editor</strong> in psppire from the <strong>File Menu</strong> of the 
+<img src="pspp/syntax_editor.png" alt="Opening the psppire syntax editor from File->New-Syntax"> 
+<p><strong>Syntax Editor</strong> in psppire from the <strong>File Menu</strong> of the 
 <strong>Data Editor</strong>.</p>
 
 <p>Many dialogs in psppire include a <strong>"Paste" button</strong>.
