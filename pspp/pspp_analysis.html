@@ -7,10 +7,10 @@
      <link rel="stylesheet" href="/personal-tech/pspp/psppstyle.css"> 
      <link rel="canonical" href="https://knassen.github.io/personal-tech/pspp/pspp_analysis.html">
      <meta name="viewport" content="width=device-width, initial-scale=1"> 
-     <meta name="description" content="PSPP Exploratory Data Procedures EXAMINE DESCRIPTIVES FREQUENCIES CROSSTABS CTABLES CORRELATIONS RANK">
+     <meta name="description" content="GNU PSPP Exploratory Data Procedures with syntax and output examples including EXAMINE, DESCRIPTIVES, FREQUENCIES, CROSSTABS, CTABLES, CORRELATIONS, and RANK">
      <meta name="keywords" content="PSPP Exploratory Data Procedures EXAMINE DESCRIPTIVES FREQUENCIES CROSSTABS CTABLES CORRELATIONS RANK">
      <meta charset="utf-8">
-     <title>PSPP Exploratory Data Procedures -- Descriptives,
+     <title>GNU PSPP Exploratory Data Procedures -- Descriptives,
             Frequencies & Examine</title>
 
 </head>
@@ -47,11 +47,12 @@ help you understand the shape, distribution, and relationships in your
 data so you can decide what analyses to run next.</p>
 
 <p>This page also explains PSPP syntax commands used for data analysis.
-The focus is entirely on syntax, not the GUI. psppire is mentioned only
-to show where the equivalent menu item is located, so users who prefer
-the GUI can find the same procedure.  All examples, instructions, and
+The focus is mainly on syntax, and less on the GUI. psppire is mentioned only
+to show where the equivalent menu item is located and a few screenshots to
+show what the dialog looks like in psppire, so users who prefer
+the GUI can find the same procedure. All examples, instructions, and
 workflows on this page use PSPP syntax, not psppire (even though a few
-do).</p>
+do). You can run all examples in the GUI in the Syntax Editor.</p>
 
 <p>A short example of PSPP syntax for running a frequency count is:</p>
 <pre>
@@ -69,10 +70,10 @@ way to see the shape of your data.</p>
 <p><code>DESCRIPTIVES</code> does not read raw data, so if no active
 dataset is available—or there is no PSPP system file to load—use
 <code>DATA LIST</code> or <code>GET DATA</code> to read the raw data
-before running the procedure.</p>
+or CSV file before running the procedure.</p>
 
 <p><code>DESCRIPTIVES</code> can be found in the psppire GUI
-from the Data Editor menus: <strong>Analyze-&gt;Descriptive
+from the Data Editor window menus: <strong>Analyze-&gt;Descriptive
     Statistics-&gt;Descriptives</strong>.</p>
 
 <img src="pspp/descriptives_menu.png" alt="descriptives GUI menu">
@@ -113,23 +114,24 @@ DESCRIPTIVES VARIABLES = x y z
 +--------------------+-+-----+-------+-------+-------+
 </pre>
 
-<p>This example uses a very small dataset so the results are easy to
-verify. The <code>LIST</code> command shows that the data were read
-correctly. Using <code>LIST</code> is always good practice when using
-<code>DATA LIST FREE</code>. The means and minimum/maximum values can be
-checked by inspection, and although computing the standard deviations
-requires a bit more arithmetic, the values reported are consistent with
-the data.</p>
+<p>This DESCRIPTIVES example uses a very small dataset so the results
+are easy to verify. The <code>LIST</code> command shows that the data
+were read correctly. Using <code>LIST</code> is always good practice
+when using <code>DATA LIST FREE</code>. The means and minimum/maximum
+values can be checked by inspection, and although computing the standard
+deviations requires a bit more arithmetic, the values reported are
+consistent with the data.</p>
 
 <p>If the <code>/SAVE</code> option is included,
 <code>DESCRIPTIVES</code> also computes <strong>Z‑scores</strong>
 for all variables specified and adds them to the active dataset as new
 variables. This works in PSPP, and psppire includes a checkbox
-in the <code>DESCRIPTIVES</code> dialog labeled “Save Z‑scores of
-selected variables as new.”.</p>
+in the <code>DESCRIPTIVES</code> dialog labeled "Save Z‑scores of
+selected variables as new.".</p>
 
 <p>The <code>FORMAT</code> subcommand used by <code>DESCRIPTIVES</code>
-is accepted for backward compatibility but has no effect in PSPP.</p>
+is accepted for backward compatibility but has no effect on the PSPP
+output.</p>
 
 <p><a href="pspp/pspp_analysis.html#top">Back to top</a></p>
 
@@ -147,10 +149,11 @@ read correctly and whether any unexpected categories or codes appear.
 charts, but in its basic form it is most useful as a data‑checking
 tool.</p>
 
-<p><code>FREQUENCIES</code> can be found in the PSPPIRE GUI menus at
-<strong>Analyze-&gt;Descriptive Statistics-&gt;Frequencies</strong>. </p>
+<p>The <code>FREQUENCIES</code> command can be found in
+the PSPPIRE GUI menus at <strong>Analyze-&gt;Descriptive
+Statistics-&gt;Frequencies</strong>. </p>
 
-<img src="pspp/frequencies_short.png" alt="frequencies short example">
+<img src="pspp/frequencies_short.png" alt="frequencies short example selecting statistics">
 
 <pre>
 DATA LIST FREE /group score.
@@ -659,7 +662,8 @@ distribution of a variable before running an analysis. It provides
 summary statistics, normality tests, and optional plots such as
 boxplots. This is useful for deciding whether a parametric test (like
 a t-test) is appropriate or whether a nonparametric test might be
-better.</p>
+better. <a href="pspp/pspp_nonpar.html">See: pspp_nonpar.html</a> for
+an overview of nonparametric procedures in PSPP.
 
 <p>The <code>EXAMINE</code> command can be found in the Data Editor
 menu <strong>Analyze-&gt;Descriptive Statistics-&gt;Explore</strong>.
@@ -814,7 +818,7 @@ analysis — inspecting linear relationships between variables and
 checking whether variables tend to move together. For formal
 hypothesis testing and interpreting <em>p</em>-values across groups
 or predictors, see <a href="pspp/pspp_analysis2.html">PSPP Inferential
-& Modeling Procedures</a>.</p>
+&amp; Modeling Procedures</a>.</p>
 
 <p>You can find Correlations in the Data Editor Analyze menu: <strong>Analyze-&gt;
 Bivariate Correlation</strong>.</p>
