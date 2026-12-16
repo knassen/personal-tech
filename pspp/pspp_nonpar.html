@@ -35,10 +35,11 @@ test.</p>
 computation is feasible. Exact tests are useful for small samples where
 asymptotic approximations may not be reliable.</p>
 
-<p>The following examples show several commonly used nonparametric tests
-available in PSPP, including the Mann–Whitney U, Wilcoxon signed‑rank,
-Kruskal–Wallis, and Median tests. The first example is how to run the
-Mann-Whitney U test on two independent groups.</p>
+<p>The following examples show several commonly used nonparametric
+tests available in PSPP, using the NPAR TESTS command, including the
+Mann–Whitney U, Wilcoxon signed‑rank, Kruskal–Wallis, and Median
+tests. The first example is how to run the Mann-Whitney U test on two
+independent groups.</p>
 
 <p>The Mann-Whitney command cannot be found in the PSPPIRE Data Editor
 menus at <strong>Analyze-&gt;Non-Parametric Statistic. It is syntax
@@ -104,15 +105,13 @@ NPAR TESTS
 ╰─────┴──────────────┴──────────┴────┴──────────────────────╯
 </pre>
 
-<p>PSPP will report:</p>
-
-<p>The U statistic, the Z value, the asymptotic significance and,
-when requested using the <code>/EXACT</code> subcommand, the exact
-significance.</p>
+<p>PSPP will report the U statistic, the Z value, the asymptotic
+significance and, when requested using the <code>/EXACT</code>
+subcommand, the exact significance.</p>
 
 <p>A small p‑value indicates that the two groups differ in their
 distributions. A large p-value suggest that that two groups don't
-differ.</p>
+differ significantly.</p>
 
 <h3>How to Compute the WILCOXON SIGNED-RANK (Matched Pairs)</h3>
 
@@ -120,8 +119,9 @@ differ.</p>
 from the same subjects. It is a nonparametric alternative to the
 paired‑samples t‑test.</p>
 
-<p>This command appears in the PSPPIRE Data Editor menus at <strong>Analyze-&gt;
-    Non-Parametric Statistics-&gt;2 Related Samples</strong> and select Wilcoxon.</p>
+<p>This Wilcoxon signed-rank test appears in the PSPPIRE Data Editor
+menus at <strong>Analyze-&gt; Non-Parametric Statistics-&gt;2 Related
+Samples</strong> and select Wilcoxon.</p>
 
 <img src="pspp/wilcoxon2sample.png" alt="Wilcoxon Signed Rank (2 sample)">
 
@@ -187,11 +187,10 @@ NPAR TESTS
     <li>the sum of ranks and mean ranks for each direction</li>
 </ul>
 
-<p>PSPP reports the Z value, along with the mean ranks and sum of
-ranks for positive and negative differences.  In this example all
-differences are negative, so PSPP will show zero positive ranks and a
-nonzero sum of negative ranks. Exact significance values are available when
-requested using the /EXACT subcommand.</p>
+<p>In this Wilcoxon test example all differences are negative, so PSPP
+will show zero positive ranks and a nonzero sum of negative ranks. Exact
+significance values are available when requested using the /EXACT
+subcommand.</p>
 
 <p>A small p‑value indicates that the paired measurements differ
 systematically.</p>
@@ -254,6 +253,9 @@ Reading free-form data from INLINE.
 
 <h3>Verifying PSPP One-Sample Wilcoxon Results</h3>
 
+<p>Just in case you thought the one-sample Wilcoxon test using a
+paired-with-a-constant was unusual, here is a verifcation in R.</p>
+
 <p>R verification code:</p>
 <pre>
 &gt; 
@@ -289,7 +291,7 @@ small.</p>
 <p>The Kruskal–Wallis test compares three or more independent groups
 using ranked data. It is a nonparametric alternative to one‑way ANOVA.</p>
 
-<p>This command can be found in the PSPPIRE Data Editor menus at
+<p>The Kruskal-Wallis command can be found in the PSPPIRE Data Editor menus at
 <strong>Analyze-&gt; Non-Parametric Statistics-&gt;K Independent Samples</strong> and
 select <strong>Kruskal-Wallis H</strong>.</p>
 
@@ -371,7 +373,7 @@ combined data at the overall median and testing whether the groups
 differ in how many observations fall above or below that median. It is a
 simple nonparametric alternative to the independent‑samples t‑test.</p>
 
-<p>This command can be found in the PSPPIRE Data Editor menus at
+<p>This Median test command can be found in the PSPPIRE Data Editor menus at
 <strong>Analyze-&gt;Non-Parametric Statistics-&gt;K Independent Samples</strong> and
 select <strong>Median</strong>.</p>
 
@@ -441,16 +443,16 @@ NPAR TESTS
     <li> the asymptotic significance</li>
 </ul>
 
-<p>Asymptotic significance values are based on a large sample
+<p><em>Asymptotic significance values</em> are based on a large sample
 approximation of a test statistic's true probability distribution, so
 they are not exact. If your sample size is large enough it should be
 close to the exact p-value. If you don't have a large sample size you
 might consider using exact significance.</p>
 
-<p>Exact significance values are available only when requested
-using the code <code>/EXACT</code> subcommand. Keep in mind that
-<code>/EXACT</code> can use a lot of computing resources on larger
-datasets.</p>
+<p><strong>Workflow Tip:</strong> Exact significance values are
+available only when requested using the code <code>/EXACT</code>
+subcommand. Keep in mind that <code>/EXACT</code> can use a lot of
+computing resources on larger datasets.</p>
 
 <hr style="height: 4px; width: 100%; margin-left:0px; margin-right:auto; background-color:black">
 <nav>
@@ -482,7 +484,7 @@ you can open an issue on the Github repository
    </a>
    </p>
    <p style="font-size:80%;">
-   Last Modified: Tue Dec 15 21:42:24 EST 2026
+   Last Modified: Wed Dec 16 12:47:31 EST 2026
    </p>
 </footer>
 </blockquote>
