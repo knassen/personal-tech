@@ -323,13 +323,14 @@ the formula used here.</p>
 
 <h2>Mahalanobis Distance Using MEAN() and COV() Functions</h2>
 
-<p>This program uses the MEAN() and COV() functions from the PSPP MATRIX
-language to compute Mahalanobis distance.</p>
+<p>This program uses the <code>MEAN()</code> and <code>COV()</code>
+functions from the <code>PSPP MATRIX</code> language to compute
+Mahalanobis distance.</p>
 
-<p>Using MEAN and COV functions reduces the amount of Matrix coding
-significantly for the Mahalanobis function. Depending on which Iris
-data set you use, you may need to adjust the variable names in the
-GET statement.</p>
+<p>Using <code>MEAN</code> and <code>COV</code> functions reduces
+the amount of Matrix coding significantly for the Mahalanobis
+function. Depending on which Iris data set you use, you may need to
+adjust the variable names in the GET statement.</p>
 
 <pre>
 GET FILE="Iris.sav".
@@ -362,7 +363,9 @@ MATRIX.
 END MATRIX.
 </pre>
 
-<p>Case numbers are also printed for reference to specific cases.
+<p>p-values for the the Chi-square statistic are printed along with the
+Mahalanobis D2 values. Case numbers are also printed for reference to
+specific cases. This program uses a few more decimal places.</p>
 
 <strong>Output:</strong>
 <pre>
