@@ -60,7 +60,7 @@ I have done most of things I set out to do.
     they'll stand a better chance of showing up in searches.
 
   - In early 2026, I started adding Python programs that do what some of
-  - my Perl programs do. There are three programs there now.
+    my Perl programs do. There are three programs there now.
 
   - Also in April 2026, I put up a PSPP page. PSPP is a free SPSS
     work-alike application. I included plenty of examples, tips, and information.
@@ -86,6 +86,10 @@ I have done most of things I set out to do.
   - October 2026: I renamed pspp_matrix to pspp_utils since it was
     more descriptive of what is was about. The pspp area is now
     up to seven pages.
+
+  - December 2026: I pulled the nonparametric sections out of
+    pspp_analysis2.html and put them in a new page called pspp_nonpar.html.
+    Hopefully that will make google be less confused with pspp_analysis2.
 
     It's https://knassen.github.io/personal-tech/pspp/pspp_utils.html
   

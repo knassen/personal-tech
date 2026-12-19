@@ -7,7 +7,7 @@
      <link rel="stylesheet" href="pspp/psppstyle.css"> 
      <link rel="canonical" href="https://knassen.github.io/personal-tech/pspp/pspp_merge.html">
      <meta name="viewport" content="width=device-width, initial-scale=1"> 
-     <meta name="description" content="Merging &amp; Combining Data Files with PSPP.">
+     <meta name="description" content="Learn how to merge and combine PSPP data files (.sav) using MATCH FILES, ADD FILES, and UPDATE syntax. Step-by-step examples to join cases or variables.">
      <meta name="keywords" content="PSPP Merging Data Combining Files">
      <meta charset="utf-8">
      <title>Merging &amp; Combining Data Files with PSPP</title>  
@@ -21,16 +21,19 @@
 
 <h1>How to Merge/Combine Data Files with PSPP</h1>
 
-<p>Merging data files is a routine part of data processing and it refers
-to combining data from multiple datasets. Additional variables often
-come from a different file, for example. In that case, you need to merge
-or combine or join data files to get those variables from the other file into 
-your current working file. This process is also called adding variables,
-matching files, or updating data from another dataset.</p>
+<p>Merging data files is a routine part of data processing and refers
+to combining data from multiple datasets. Additional variables or new
+cases often come from a different file, for example. In that case, you
+need to merge, combine, or join PSPP data files (<code>.sav</code>) to
+bring that information into your current working file—whether you are
+adding variables (<code>MATCH FILES</code>), appending cases (<code>ADD
+FILES</code>), or updating existing records (<code>UPDATE</code>).</p>
 
 <p><code>MATCH FILES</code>, <code>ADD FILES</code>, and
-<code>UPDATE</code> are standard PSPP features, but they are not available
-from the menus in PSPPIRE, the PSPP GUI interface. </p>
+<code>UPDATE</code> are standard PSPP features, but they are not
+available from the menus in PSPPIRE, the PSPP GUI interface. Note that
+UPDATE does not have a "FILES" in its command name like MATCH and
+ADD.</p>
 
 <p>These commands can be entered and run in the pppire Syntax Editor or
 from the command line. Using the Syntax Editor is not difficult.</p>
@@ -589,7 +592,7 @@ list</a></p>
 </a>
 </p>
 <p style="font-size:80%;">
-Last Modified: Tue Dec 15 16:43:36 EST 2026
+Last Modified: Fri Dec 18 19:12:13 EST 2026
 </p>
 </footer>
 </blockquote>
