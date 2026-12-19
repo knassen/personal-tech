@@ -239,4 +239,10 @@ site for about a month now and is starting to get clicks and impressions
 finally. pspp has lots of plots, graphs, and charts but they are often
 part of a procedure rather than in a Graphs menu.
 
+**December 16, 2026** pspp_nonpar.html has been created from the 
+nonparametric materical in pspp_analysis2.html. Google was getting
+confused about pspp_analysis2 and I was getting a lot of nonparametric
+queries. So I created a nonparametric page. 
+
+
 
