@@ -89,7 +89,7 @@ I have done most of things I set out to do.
 
   - December 2026: I pulled the nonparametric sections out of
     pspp_analysis2.html and put them in a new page called pspp_nonpar.html.
-    Hopefully that will make google be less confused with pspp_analysis2.
+    Hopefully that will make google be less confused about pspp_analysis2.
 
     It's https://knassen.github.io/personal-tech/pspp/pspp_utils.html
   
