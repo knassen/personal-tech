@@ -302,8 +302,8 @@ psppire.</p>
 interface, is opened from the PSPP icon. The pspp command line program
 is also installed on Windows and that is what provides the full
 PSPP language and features beyond what the graphic interface menus
-expose. Via pspp.exe, the Syntax Editor window can run far more commands
-than the menus provide.</p>
+expose. Via pspp.exe and libpspp, the Syntax Editor window can run far
+more commands than the menus provide.</p>
 
 <p>I renamed my start menu shortcut to "PSPP GUI" so it's clear what it
 is running, but doing that is beyond the scope of this page.</p>
@@ -367,8 +367,8 @@ confirm they match expectations.</p>
 example1.sps</code> is the basic command. <code>-o</code> tells pspp
 what the output file is called, and then the .sps file is where the
 commands reside. If there are no errors or warnings, the run will
-complete without a message. Check the output file on disk (list) to see
-what happened.</p>
+complete without a message. Check the output file on disk (with
+<code>LIST</code> or in the psppire Data Editor) to see what happened.</p>
 
 <p>If you need wider output, use -O width=150, but be aware, this does
 not work for html, ps, or PDF output and will give an "unknown option
@@ -777,13 +777,13 @@ GET DATA
 </pre>
 
 <p><strong>Note:</strong> <code>FIRSTCASE</code> tells pspp that the
-data to read begin on line 2. The variable names are often in line 1, so
-that line is skipped. <code>FIRSTCASE</code> is not needed if the CSV
-file is one long line of data and no header row. This example defines
-the file as <code>DELIMITED</code>, in this case <strong>comma-separated
+data to read begin on line 2. The variable names are often in line
+1, so that line is skipped. <code>FIRSTCASE</code> is not needed
+if the CSV file has no header row. This example defines the file
+as <code>DELIMITED</code>, in this case <strong>comma-separated
 values</strong>, with the comma as the delimiter and double quotes as
-the text value qualifier. The <code>/VARIABLES</code> line is required as is the
-<code>/FILE line</code>.</p>
+the text value qualifier. The <code>/VARIABLES</code> line is required
+as is the <code>/FILE line</code>.</p>
 
 <p><strong>Note:</strong> For CSV and other delimited
 files, <code>/DELCASE</code> does not work with
@@ -837,7 +837,7 @@ FREQUENCIES VARIABLES=age sex income.
 CLOSE FILE HANDLE demo.
 </pre>
 
-<p>The CLOSE FILE HANDLE command is is an extension provided by PSPP and
+<p>The CLOSE FILE HANDLE command is an extension provided by PSPP and
 is specific to PSPP.</p>
 
 <h2>Reading Less Data for Testing: N OF CASES</h2>
@@ -859,12 +859,13 @@ FREQUENCIES VARIABLES=age income.
 </pre>
 
 <p><strong>Workflow Tip:</strong> Modify these commands to fit the
-situation. Once the code is working, remove <code>N OF CASES</code>
-and run the full analysis. This speeds up testing and development goes
-more smoothly overall. It is especially useful when reading large
+situation. Once the code is working, remove <code>N OF CASES</code> and
+run the full analysis. This speeds up testing and makes development
+go more smoothly overall. It is especially useful when reading large
 raw data files, testing recodes, <code>COMPUTE</code> statements,
 checking variable formats, verifying merges, and building commands
-incrementally.</p>
+incrementally. When you are finished debugging, remove or comment out N
+OF CASES so you can process all your data.</p>
 
 <h2>Selecting Data for Analysis: SELECT IF</h2>
 
@@ -997,7 +998,7 @@ VARIABLE LEVEL TRTA (NOMINAL).
 <pre>
 /* Reverse these scales */
 RECODE 
-   CONSIST TO KEEP_RID  /* First consecutive block
+   CONSIST TO KEEP_RID  /* First consecutive block */
    UNCERT TO POWER  /* Second consecutive block */ 
    MORALITY CONTROL CAUS_YOU /* Individual variables */
    (1=9) (2=8) (3=7) (4=6) (5=5) (6=4) (7=3) (8=2) (9=1) 
@@ -1052,7 +1053,7 @@ system variables such as <code>$CASENUM</code>.</p>
 <p><code>COMPUTE</code> operates on the active dataset and runs once
 per case. If no data have been read yet, PSPP has no cases to apply the
 transformation to, and <code>COMPUTE</code> will return an error. This
-is why you must load or create data before using <code>COMPUTE</code>.
+is why you must load or create data before using <code>COMPUTE</code>.</p>
 
 <pre>
 /* Compute an index number based on current case number */
@@ -1068,7 +1069,12 @@ COMPUTE SITUATN = MEAN(CONSIST, WANTEDBY, IMPROVED).
 <p>These examples illustrate the main patterns of <code>COMPUTE</code>:
 using system variables like $CASENUM, creating scale scores with
 arithmetic, and using functions inside a transformation. Most PSPP
-transformations follow one of these forms.</p>
+transformations follow one of these forms. 
+
+<p>Note that MEAN(A, B, C) will take the mean of the non-missing data
+available in the variable list. When doing (A + B + C)/3 it's possible
+there is a system missing in there that will turn the final computed
+value into SYSMIS.</p>
 
 <h2>How to DELETE VARIABLES</h2>
 
@@ -1089,7 +1095,7 @@ not have the effect you expect.</p>
 <h2>PSPP Function Examples</h2>
 
 <p>PSPP has many functions that can be used to work on data. Here
-are five that are used frequently.</p>
+are eight that are used frequently.</p>
 
 <p><strong>1. <code>MEAN()</code></strong> — the workhorse</p> 
 <p>Handles missing values gracefully and uses the “function inside
@@ -1106,6 +1112,10 @@ widely needed. Good for scales, counts, and composite scores.</p>
 COMPUTE total = SUM(item1, item2, item3).
 </pre>
 
+<p>Note that MEAN will compute the mean of non-missing values and adjust
+the denominator appropriately.  SUM will also only sum the non-missing
+values.</p>
+
 <p><strong>3. <code>DATEDIFF()</code></strong> — essential for age
 and time intervals. This one solves a real problem for archivists and
 anyone working with dates. $DATE contains today's date as a string,
@@ -1117,7 +1127,7 @@ COMPUTE age = DATEDIFF(NUMBER($DATE, EDATE10), birthdate, "years").
 </pre>
 
 <p><strong>4. <code>LTRIM()</code> / <code>RTRIM()</code></strong> —
-string cleanup That will remove leading or trailing spaces from a string
+string cleanup that will remove leading or trailing spaces from a string
 variable's values.</p>
 
 <pre>
@@ -1148,7 +1158,7 @@ to reference. It cannot be used after TEMPORARY.</p>
 will get values of 0 and 1, depending on the test bp_sys &gt; 140. The
 test creates Boolean false and true values as 0 and 1.</p>
 
-<p><strong>8. <code>COMPUTE a P-Value</code></strong> 
+<p><strong>8. <code>COMPUTE a P-Value</code></strong></p> 
 
 <p>This example shows how PSPP can be used to <strong>compute
 the p-value for the F-statistic</strong>. The <strong>CDF.F
@@ -1164,7 +1174,7 @@ the ANOVA table from the GLM ANOVA output.</p>
 run using the command line pspp program.</p>
 
 <pre>
-DO IF $CASENUM = 1
+DO IF $CASENUM = 1.
   COMPUTE p_F = 1 - CDF.F(18.45, 2, 6).
 END IF.
 FORMATS p_F (F10.6).
@@ -1221,7 +1231,7 @@ this stacked data format to wide format.</p>
 <p>For processing multi-record data with <code>DATA
 LIST FIXED</code> and <code>RECORDS=</code>, see 
 <a href="https://knassen.github.io/personal-tech/pspp/pspp_multi.html">
-pspp_multi.html on this site.</a>
+shows how to read multi-record data (data with multiple lines per case).</a></p>
 
 <p>PSPP can reshape stacked data using a combination of:</p>
 
@@ -1453,7 +1463,7 @@ CLOSE FILE HANDLE psych.
 CLOSE FILE HANDLE out.
 </pre>
 
-<p><strong>Workflow Tip</strong> Closing the file handles prevents the
+<p><strong>Workflow Tip:</strong> Closing the file handles prevents the
 “handle already in use” error and allows rerunning the commands in
 psppire without restarting the application.</p>
 
@@ -1571,8 +1581,8 @@ in PSPP, see the official
 <strong>GNU PSPP “Not Implemented” page.</strong></a></p>
 
 <p>What does PSPP stand for? This can best be answered
-by the "What does PSPP stand for?" entry in the<a
-href="https://www.gnu.org/software/pspp/faq.html#WhatDoesPSPPStandFor"> pspp frequently asked
+by the "What does PSPP stand for?" entry in the 
+ <a href="https://www.gnu.org/software/pspp/faq.html#WhatDoesPSPPStandFor">pspp frequently asked
 questions</a> file. TLDR: it doesn't have any official acronymic explanation.</p>
 
 <h2><strong>Further Reading</strong></h2>
@@ -1599,7 +1609,7 @@ upgrading. 2.1.3 has many bug fixes and adds the MEAN and COV
 functions to the MATRIX sub-language of pspp.</p>
 
 <p><a href="https://www.gnu.org/software/pspp/get.html">PSPP download
-page at gnu.org</a> The GNU PSPP site gives installation instructions 
+page at gnu.org.</a> The GNU PSPP site gives installation instructions 
 for Windows, Mac, Debian, Ubuntu, Fedora, and with Flatpak.</p>
 
 <p>PSPP source can also be obtained with git: 
@@ -1637,7 +1647,7 @@ href="https://github.com/knassen/personal-tech/issues"> Issues
 list</a></p>
 
 <footer>
-    <p>© 2026, Kent Nassen</p>
+    <p>© 2026, Kent Nassen, All Rights Reserved</p>
 
 <p>
 <a href="/personal-tech/index.html">
