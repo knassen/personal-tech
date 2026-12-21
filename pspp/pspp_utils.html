@@ -18,6 +18,20 @@
 <blockquote>
 <hr style="height: 4px; width: 100%; margin-left:0px; margin-right:auto; background-color:black">
 
+<nav>
+<h3 id="Top">Navigational Index</h3>
+<strong>PSPP Utils</strong>
+  <ul>
+  <li><a href="pspp/pspp_utils.html#trimmed">TRIMMED MEAN</a></li>                                              
+  <li><a href="pspp/pspp_utils.html#mahalav1">MAHALANOBIS DISTANCE v1</a></li>
+  <li><a href="pspp/pspp_utils.html#mahalav2">MAHALANOBIS DISTANCE v2</a></li>
+  <li><a href="pspp/pspp_utils.html#cronbach">CRONBACH'S ALPHA</a></li>
+  <li><a href="pspp/pspp_utils.html#meanabs">MEAN ABSOLUTE DEVIATION</a></li>
+  <li><a href="pspp/pspp_utils.html#matrix">MATRIX SUB-LANGUAGE</a></li>
+  <li><a href="pspp/pspp_utils.html#meancov">MATRIX MEAN AND COV FUNCTIONS</a></li>
+</ul>
+</nav>
+
 <h1>PSPP Utilities </h1>
 
 <h2>About this Page</h2>
@@ -57,7 +71,7 @@ with indexing, and summing it with <code>CSUM()</code>. This illustrates
 how <code>Matrix</code> can be used effectively even when the underlying
 computation is not inherently matrix-based.</p>
 
-<h2>How to Compute a Trimmed Mean</h2>
+<h2 id="trimmed">How to Compute a Trimmed Mean</h2>
 
 <p>The trimmed mean is a robust measure of central tendency. Instead of
 using all values, a trimmed mean removes a fixed percentage of the
@@ -168,7 +182,7 @@ END MATRIX.
     <li>0.20 is used as the percentage of values to trim from the data, split equally between beginning and end of the data.</li>
 </ol>
 
-<h2>Mahalanobis Distance</h2>
+<h2 id="mahalav1">Mahalanobis Distance</h2>
 
 <p>Mahalanobis distance measures how far an observation is from the center
 of a multivariate dataset, taking into account the scale and correlation
@@ -321,7 +335,7 @@ match the standard textbook definition used in R or this program.</p>
 <p>See Johnson &amp; Wichern, Applied Multivariate Statistical Analysis for
 the formula used here.</p>
 
-<h2>Mahalanobis Distance Using MEAN() and COV() Functions</h2>
+<h2 id="mahalav2">Mahalanobis Distance Using MEAN() and COV() Functions</h2>
 
 <p>This program uses the <code>MEAN()</code> and <code>COV()</code>
 functions from the <code>PSPP MATRIX</code> language to compute
@@ -523,7 +537,7 @@ Mahalanobis Distances and Chi-Square p-values (df = 4)
    150.0000     3.4909      .4793
 </pre>
 
-<h2>Cronbach's Alpha</h2>
+<h2 id="cronbach">Cronbach's Alpha</h2>
 <p>This statistic is used with survey or scale variables to assess the
 internal consistency of the items and whether they represent a single
 concept. The statistic usually is between zero and one. First, create
@@ -631,7 +645,7 @@ operations.</p>
 <p>Next, a <code>Matrix</code> program for computing Median Absolute
 Deviation is shown.</p>
 
-<h2>How to Compute Median Absolute Deviation (MAD)</h2>
+<h2 id="meanabs">How to Compute Median Absolute Deviation (MAD)</h2>
 
 <p>The median absolute deviation (MAD) is a robust measure of spread
 that uses absolute deviations from the median, making it resistant to
@@ -804,7 +818,7 @@ operations. Users can adapt these patterns to implement trimmed means,
 percentiles, quartiles, and other robust statistics like median absolute
 deviation (MAD).</p>
 
-<h2><strong>Appendix: Matrix Sub-Language Reference</strong></h2>
+<h2 id="matrix"><strong>Appendix: Matrix Sub-Language Reference</strong></h2>
 
 <p>This is the process used for the utilities:</p>
 <img src="pspp/matrix_process.png" alt="matrix process">
@@ -918,7 +932,7 @@ END MATRIX.
 <p>Note that we get back the original matrix if the first inversion is
 inverted (invert the inversion).</p>
 
-<h2>New MEAN and COV functions</h2>
+<h2 id="meancov">New MEAN and COV functions</h2>
 
 <p>MEAN() computes the arithmetic mean of the column values in the
 matrix the function is analyzing. COV creates a covariance matrix using
@@ -998,7 +1012,7 @@ list</a></p>
 </a>
 </p>
 <p style="font-size:80%;">
-Last Modified: Fri Dec 18 12:04:09 EST 2026
+Last Modified: Mon Dec 21 12:11:47 EST 2026
 </p>
 </footer>
 </blockquote>
