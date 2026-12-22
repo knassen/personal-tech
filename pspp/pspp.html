@@ -23,11 +23,10 @@
 <h1>PSPP Syntax Tutorial: Examples, Data Management &amp; Getting Started</h1>
 <p>This is a practical guide to PSPP syntax and psppire commands for data analysis.</p>
 
-<p>PSPP is a free, open-source statistical software, and an alternative
-to SPSS. It supports many of the same statistical and data-management
-procedures, uses a similar command language, and it works well for batch
-processing, scripting, reproducible analysis, as well as interactive
-use.</p>
+<p>PSPP is free, open-source statistical software. It supports a variety
+of statistical and data-management procedures, and a command language
+suitable for batch processing, scripting, reproducible analysis, as well
+as interactive use.</p>
 
 <h2>SPSS vs. PSPP: Key Differences</h2>
 <p>Compared to SPSS, PSPP is free and open-source, while IBM SPSS is
@@ -76,7 +75,7 @@ cover what you need.</p>
 
 <p>This page collects practical examples of PSPP syntax for
 PSPP and psppire. It focuses on commands people actually use
-and which I use when I program with SPSS and PSPP — <code>GET
+and which I used when I programmed with SPSS and PSPP — <code>GET
 DATA</code>, <code>DATA LIST</code>, and specialized topics
 including using functions for data cleaning, and reading special
 types of data.  Information like computing p‑values for the
@@ -84,20 +83,18 @@ F statistic from <code>ANOVA</code> output and running a <code>LINEAR
 REGRESSION</code> are on the <a href="pspp/pspp_analysis2.html">PSPP
 Inferential and Modeling Procedures</a> page.  PSPP Procedures like
 <code>CROSSTABS</code> and <code>DESCRIPTIVES</code>, are on the <a
-href="pspp/pspp_analysis.html">PSPP Exploratory Data Procedures</a>
+href="pspp/pspp_analysis.html"> PSPP Exploratory Data Procedures</a>
 page.</p>
 
 <p>My goal is to give clear, reproducible patterns you can adapt
-to your own work. The page also gives tips for improving your PSPP
-workflow.</p>
+to your own work. The page also gives tips for improving your workflow
+around PSPP work.</p>
 
 <p>Much of the material on this page applies to SPSS users as
 well, since PSPP follows the same command language for many core
 procedures. Most workflow habits are general and transfer between the
-two programs, though a few relate to PSPP-only features. In most cases,
-PSPP syntax runs in SPSS unless PSPP-specific commands are used, such as
-<code>FILE HANDLE</code>. Where PSPP and SPSS differ, those differences
-are noted.</p>
+two programs, though a few relate to PSPP-only features. Some commands
+are PSPP-specific, such as <code>FILE HANDLE</code>.
 
 <p>The example outputs on this page are mostly plain text because
 correctness matters more than cosmetics and that's what psppire and
@@ -106,8 +103,8 @@ numbers are wrong, it doesn't matter how pretty the presentation is or
 how modern the application looks. That said, I do provide a screenshot
 of psppire in action.</p>
 
-<p><strong>This page is for the curious. Run the examples. See what
-happens.</strong></p>
+<p><strong>This page is for the curious. Run the PSPP examples. See what
+happens. Modify the commands and run them again.</strong></p>
 
 <h2>PSPP Command Formatting</h2>
 
@@ -133,7 +130,7 @@ end a command with a period.)</p>
 <h2>Using PSPP for Data Preparation and Analysis</h2>
 
 <p>Before we get into real data and statistical procedures, here’s
-a tiny example you can type into the <strong>psppire Syntax
+a tiny example <strong>you can type into the psppire Syntax
 Editor</strong> and <strong>Run</strong>, to see how it works. Note
 that pspp commands end with a period.</p>
 
