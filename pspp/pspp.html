@@ -960,10 +960,17 @@ code includes <code>ELSE=SYSMIS</code>.</p>
 level definitions to help identify these variables, especially ones
 being created here.</p>
 
+<p>A short <code>CROSSTABS</code> command is given to check the recode
+of <code>GENDER</code> into <code>GENDERC</code>.  This sort of test can
+be used for the other recode examples.</p>
+
 <pre>
 /* Create  GENDERC wide enough to accept the longest value then recode.*/
 STRING GENDERC (A8). 
 RECODE GENDER (2="Female") (1="Male") (ELSE=SYSMIS) into GENDERC.
+
+/* Check recodes (/MISSING=INCLUDE prints the missing values, if any) */
+CROSSTABS /TABLES=GENDER BY GENDERC /MISSING=INCLUDE. 
 
 /* Apply labels to the new variable */
 VARIABLE LABELS     
@@ -1655,7 +1662,7 @@ list</a></p>
 </a>
 </p>
 <p style="font-size:80%;">
-Last Modified: Sun Dec 27 21:27:44 EST 2026
+Last Modified: Fri Jan  1 16:22:27 EST 2027
 </p>
 </footer>
 </blockquote>
